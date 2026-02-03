@@ -1,0 +1,213 @@
+/**
+ * GitStatus component styles
+ * Phase 5a: Git status display in right column
+ */
+
+.git-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* Empty/Loading/Error states */
+.git-status-empty,
+.git-status-loading,
+.git-status-error,
+.git-status-no-git {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.git-status-message {
+  font-style: italic;
+}
+
+.git-status-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #555;
+  border-top-color: #888;
+  border-radius: 50%;
+  animation: git-spin 0.8s linear infinite;
+}
+
+@keyframes git-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.git-status-error {
+  color: #e55;
+}
+
+.git-status-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #e55;
+  color: #1e1e1e;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.git-status-error-text {
+  flex: 1;
+  font-size: 11px;
+}
+
+.git-status-no-git {
+  color: #777;
+}
+
+.git-status-no-git-icon {
+  color: #555;
+}
+
+/* Status rows */
+.git-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* Branch row */
+.git-status-branch-row {
+  font-size: 13px;
+}
+
+.git-status-branch-icon {
+  color: #a6e22e;
+  font-size: 14px;
+}
+
+.git-status-branch-name {
+  flex: 1;
+  font-weight: 500;
+  color: #e0e0e0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.git-status-detached {
+  color: #f92672;
+  font-weight: normal;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+/* Refresh button */
+.git-status-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.git-status-refresh-button:hover {
+  background: #333;
+  color: #ccc;
+  border-color: #555;
+}
+
+.git-status-refresh-button:active {
+  background: #444;
+}
+
+.git-status-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.git-status-refresh-button.spinning {
+  animation: git-spin 0.8s linear infinite;
+}
+
+/* Changes row */
+.git-status-changes-row {
+  gap: 6px;
+}
+
+.git-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.git-status-staged {
+  background: rgba(166, 226, 46, 0.2);
+  color: #a6e22e;
+}
+
+.git-status-unstaged {
+  background: rgba(230, 219, 116, 0.2);
+  color: #e6db74;
+}
+
+.git-status-untracked {
+  background: rgba(102, 217, 239, 0.2);
+  color: #66d9ef;
+}
+
+.git-status-clean {
+  color: #a6e22e;
+  font-size: 11px;
+}
+
+/* Remote tracking row */
+.git-status-remote-row {
+  gap: 12px;
+}
+
+.git-status-ahead,
+.git-status-behind {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.git-status-ahead {
+  color: #a6e22e;
+}
+
+.git-status-behind {
+  color: #f92672;
+}
+
+.git-status-synced {
+  color: #888;
+  font-size: 11px;
+}
+
+/* No remote warning */
+.git-status-no-remote {
+  color: #777;
+  font-size: 11px;
+}
+
+.git-status-no-remote-text {
+  font-style: italic;
+}

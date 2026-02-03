@@ -1,0 +1,91 @@
+/* TreeNode - Project tree node styles */
+
+.tree-node {
+  user-select: none;
+}
+
+.tree-node-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  min-height: 24px;
+}
+
+.tree-node-row:hover {
+  background-color: var(--bg-hover);
+}
+
+.tree-node-row.selected {
+  background-color: var(--bg-active);
+}
+
+.tree-node-row.active {
+  background-color: var(--bg-active);
+}
+
+.tree-node-chevron {
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--text-secondary);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.tree-node-chevron.expanded {
+  transform: rotate(90deg);
+}
+
+.tree-node-chevron.hidden {
+  visibility: hidden;
+}
+
+.tree-node-chevron:hover {
+  color: var(--text-primary);
+}
+
+.tree-node-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+}
+
+.tree-node-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.tree-node-row.selected .tree-node-name,
+.tree-node-row.active .tree-node-name {
+  color: #ffffff;
+}
+
+.tree-node-indicator {
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: var(--spacing-xs);
+}
+
+.tree-node-indicator.active {
+  color: var(--success);
+}
+
+.tree-node-indicator.session {
+  color: var(--text-secondary);
+}
+
+.tree-node-children {
+  /* Children container - no additional styling needed */
+}

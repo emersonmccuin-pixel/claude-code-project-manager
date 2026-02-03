@@ -1,0 +1,8 @@
+# Results folder for research swarm output
+
+Research agents will write their findings here:
+- 01-electron-foundation.md
+- 02-terminal-layer.md
+- 03-claude-sdk.md
+- 04-data-state.md
+- 05-external-apis.md

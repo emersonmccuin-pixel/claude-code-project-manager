@@ -1,0 +1,73 @@
+/* Status Bar */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--status-bar-height);
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid var(--border-color);
+  padding: 0 var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  user-select: none;
+}
+
+.status-left,
+.status-center,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.status-left {
+  min-width: 80px;
+}
+
+.status-center {
+  flex: 1;
+  justify-content: center;
+}
+
+.status-right {
+  min-width: 80px;
+  justify-content: flex-end;
+}
+
+.status-item {
+  color: var(--text-secondary);
+}
+
+.status-item.status-muted {
+  color: var(--text-muted);
+}
+
+.status-item.status-project-name {
+  color: var(--text-primary);
+  font-weight: 500;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-item.status-separator {
+  margin: 0 var(--spacing-xs);
+}
+
+.collapse-toggle {
+  display: flex;
+  align-items: center;
+  padding: 2px var(--spacing-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.collapse-toggle:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}

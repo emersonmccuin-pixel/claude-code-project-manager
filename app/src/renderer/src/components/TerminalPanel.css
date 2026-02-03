@@ -1,0 +1,35 @@
+/* Terminal Panel Wrapper */
+.terminal-panel-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.terminal-panel-wrapper.inactive {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Terminal Panel */
+.terminal-panel {
+  width: 100%;
+  height: 100%;
+  background-color: var(--terminal-bg);
+  padding: var(--spacing-xs);
+}
+
+.terminal-panel .xterm {
+  height: 100%;
+}
+
+.terminal-panel .xterm-viewport {
+  overflow-y: auto !important;
+}
+
+/* Ensure terminal canvas fills container */
+.terminal-panel .xterm-screen {
+  width: 100% !important;
+  height: 100% !important;
+}

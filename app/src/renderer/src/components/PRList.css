@@ -1,0 +1,367 @@
+/**
+ * PRList component styles
+ * Phase 5b: GitHub PR display in right column
+ */
+
+.pr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* Empty/Loading/Error states */
+.pr-list-empty,
+.pr-list-loading,
+.pr-list-error,
+.pr-list-not-github {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 12px;
+  padding: 8px;
+}
+
+.pr-list-message {
+  font-style: italic;
+}
+
+.pr-list-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #555;
+  border-top-color: #888;
+  border-radius: 50%;
+  animation: pr-spin 0.8s linear infinite;
+}
+
+@keyframes pr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pr-list-error {
+  color: #e55;
+}
+
+.pr-list-error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #e55;
+  color: #1e1e1e;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.pr-list-error-text {
+  flex: 1;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.pr-list-not-github {
+  color: #777;
+}
+
+.pr-list-not-github-icon {
+  color: #555;
+}
+
+/* Header */
+.pr-list-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pr-list-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.pr-list-count {
+  color: #888;
+  font-weight: normal;
+  margin-left: 4px;
+}
+
+/* Refresh button */
+.pr-list-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pr-list-refresh-button:hover {
+  background: #333;
+  color: #ccc;
+  border-color: #555;
+}
+
+.pr-list-refresh-button:active {
+  background: #444;
+}
+
+.pr-list-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pr-list-refresh-button.spinning {
+  animation: pr-spin 0.8s linear infinite;
+}
+
+/* Empty state */
+.pr-list-empty-state {
+  color: #888;
+  font-size: 12px;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* PR items container */
+.pr-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Individual PR item */
+.pr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pr-item:hover {
+  background: #333;
+  border-color: #444;
+}
+
+.pr-item:active {
+  background: #3a3a3a;
+}
+
+/* PR item main row */
+.pr-item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.pr-item-number {
+  color: #66d9ef;
+  font-size: 11px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  flex-shrink: 0;
+}
+
+.pr-item-title {
+  flex: 1;
+  font-size: 12px;
+  color: #e0e0e0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pr-item-draft {
+  display: inline-flex;
+  padding: 1px 4px;
+  background: rgba(136, 136, 136, 0.2);
+  color: #888;
+  font-size: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* PR item meta row */
+.pr-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.pr-item-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.pr-status-approved {
+  background: rgba(166, 226, 46, 0.2);
+  color: #a6e22e;
+}
+
+.pr-status-changes {
+  background: rgba(249, 38, 114, 0.2);
+  color: #f92672;
+}
+
+.pr-status-commented {
+  background: rgba(230, 219, 116, 0.2);
+  color: #e6db74;
+}
+
+.pr-status-pending {
+  background: rgba(136, 136, 136, 0.2);
+  color: #888;
+}
+
+.pr-status-required {
+  background: rgba(102, 217, 239, 0.2);
+  color: #66d9ef;
+}
+
+.pr-status-unknown {
+  background: rgba(136, 136, 136, 0.2);
+  color: #666;
+}
+
+.pr-item-author {
+  color: #777;
+  flex-shrink: 0;
+}
+
+.pr-item-comments {
+  color: #888;
+  font-size: 11px;
+}
+
+/* Source indicators */
+.pr-source-icon {
+  margin-right: 4px;
+}
+
+.pr-source-github {
+  color: #8b949e;
+}
+
+.pr-source-bitbucket {
+  color: #0052cc;
+}
+
+/* Bitbucket setup form */
+.pr-bitbucket-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.pr-bitbucket-setup-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #ccc;
+}
+
+.pr-bitbucket-setup-description {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.4;
+}
+
+.pr-bitbucket-setup-link {
+  color: #66d9ef;
+  text-decoration: none;
+}
+
+.pr-bitbucket-setup-link:hover {
+  text-decoration: underline;
+}
+
+.pr-bitbucket-setup-hint {
+  font-size: 10px;
+  color: #666;
+  background: #2a2a2a;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.pr-bitbucket-setup-hint code {
+  color: #66d9ef;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.pr-bitbucket-input {
+  padding: 6px 8px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.pr-bitbucket-input:focus {
+  outline: none;
+  border-color: #66d9ef;
+}
+
+.pr-bitbucket-input::placeholder {
+  color: #666;
+}
+
+.pr-bitbucket-setup-error {
+  font-size: 11px;
+  color: #f92672;
+  padding: 4px 0;
+}
+
+/* OAuth Login Button */
+.pr-bitbucket-login-button {
+  padding: 8px 16px;
+  background: #0052cc;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  align-self: flex-start;
+}
+
+.pr-bitbucket-login-button:hover {
+  background: #0065ff;
+}
+
+.pr-bitbucket-login-button:active {
+  background: #0047b3;
+}
+
+.pr-bitbucket-login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

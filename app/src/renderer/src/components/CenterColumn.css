@@ -1,0 +1,15 @@
+/* Center Column - Tabbed Terminal */
+.center-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 400px;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+.terminal-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
